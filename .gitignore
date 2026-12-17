@@ -1,0 +1,17 @@
+node_modules/
+dist/
+coverage/
+*.log
+.env
+.env.*
+
+# Campaign data stays out of this public repo
+data/
+# dev kit fixture seeds the old campaign timeline; ask before committing
+legacy/devkit/threads.html
+*.sqlite
+*.sqlite-*
+# suites 1 and 3 name campaign characters; rewritten as test/basics.test.js and test/roster.test.js
+legacy/devkit/test.cjs
+legacy/devkit/test3.cjs
+docs/
