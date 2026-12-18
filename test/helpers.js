@@ -2,7 +2,7 @@
 import { JSDOM } from 'jsdom';
 import fs from 'node:fs';
 
-export const PAGE = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+export const PAGE = fs.readFileSync(new URL('../dist/index.html', import.meta.url), 'utf8');
 
 const SEED_OPEN = '<script type="application/json" id="seed">';
 

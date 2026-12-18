@@ -1,4 +1,4 @@
-// Runs the 1.x dev kit suites (legacy/devkit/test*.cjs) against the repo's index.html
+// Runs the 1.x dev kit suites (legacy/devkit/test*.cjs) against the built page (dist/index.html)
 // and reports every PASS/FAIL line as its own Vitest test. This keeps all of the
 // original checks guarding the Phase 1 restructure while they're ported one by one.
 // Suites 1 and 3 depended on the old campaign seed; they're rewritten in
@@ -12,7 +12,7 @@ const SUITES = ['test2', 'test4', 'test5', 'test6', 'test7', 'test8', 'test9', '
 
 function run(suite) {
   return new Promise((resolve) => {
-    const p = spawn(process.execPath, [`legacy/devkit/${suite}.cjs`, 'index.html'], { cwd: root });
+    const p = spawn(process.execPath, [`legacy/devkit/${suite}.cjs`, 'dist/index.html'], { cwd: root });
     let out = '';
     p.stdout.on('data', (b) => { out += b; });
     p.stderr.on('data', (b) => { out += b; });
