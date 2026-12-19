@@ -51,9 +51,65 @@
     el?.scrollIntoView?.({ inline: 'center', block: 'nearest' });
   });
   const autofocus = (n: HTMLElement) => n.focus();
+
+  /**
+   * Desktop scrolling as easy as a phone swipe: the mouse wheel scrolls sideways (the page
+   * takes over at either end), and dragging an empty spot pans. Touch keeps native scrolling.
+   */
+  function pan(node: HTMLElement) {
+    let startX = 0, startLeft = 0, id = -1, moved = false;
+    const wheel = (e: WheelEvent) => {
+      if (e.shiftKey || e.ctrlKey || Math.abs(e.deltaX) >= Math.abs(e.deltaY)) return;
+      const max = node.scrollWidth - node.clientWidth;
+      const next = Math.max(0, Math.min(max, node.scrollLeft + e.deltaY));
+      if (next === node.scrollLeft) return;
+      e.preventDefault();
+      node.scrollLeft = next;
+    };
+    const down = (e: PointerEvent) => {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      if ((e.target as HTMLElement).closest('button, input, form, [data-card]')) return;
+      startX = e.clientX; startLeft = node.scrollLeft; id = e.pointerId; moved = false;
+    };
+    const move = (e: PointerEvent) => {
+      if (e.pointerId !== id) return;
+      const dx = e.clientX - startX;
+      if (!moved && Math.abs(dx) < 4) return;
+      if (!moved) { moved = true; node.classList.add('panning'); try { node.setPointerCapture(id); } catch { /* fine */ } }
+      node.scrollLeft = startLeft - dx;
+    };
+    const up = (e: PointerEvent) => {
+      if (e.pointerId !== id) return;
+      id = -1; node.classList.remove('panning');
+      try { node.releasePointerCapture(e.pointerId); } catch { /* fine */ }
+    };
+    node.addEventListener('wheel', wheel, { passive: false });
+    node.addEventListener('pointerdown', down);
+    node.addEventListener('pointermove', move);
+    node.addEventListener('pointerup', up);
+    node.addEventListener('pointercancel', up);
+    return { destroy() {
+      node.removeEventListener('wheel', wheel);
+      node.removeEventListener('pointerdown', down);
+      node.removeEventListener('pointermove', move);
+      node.removeEventListener('pointerup', up);
+      node.removeEventListener('pointercancel', up);
+    } };
+  }
+
+  /** ← and → step a day at a time. */
+  function keys(e: KeyboardEvent) {
+    if ((e.target as HTMLElement).closest('input, textarea, select')) return;
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    const col = scroller.querySelector<HTMLElement>('.dayhead')?.offsetWidth || 136;
+    scroller.scrollBy?.({ left: e.key === 'ArrowLeft' ? -col : col, behavior: 'smooth' });
+    e.preventDefault();
+  }
 </script>
 
-<div class="ov" bind:this={scroller} style="--days:{t.dayCount}">
+<svelte:window onkeydown={keys} />
+
+<div class="ov" bind:this={scroller} use:pan style="--days:{t.dayCount}">
   <div class="ovgrid">
     <div class="ovcorner">{t.dayLabel}</div>
     {#each days as d (d)}
@@ -95,4 +151,4 @@
     {/each}
   </div>
 </div>
-<p class="ovhelp">Choose a {t.dayLabel.toLowerCase()} to open it. Drag an event to another {t.dayLabel.toLowerCase()} or party{#if gaps.size}; shaded cells are {t.dayLabel.toLowerCase()}s a party has nothing for yet{/if}.</p>
+<p class="ovhelp">Scroll sideways with the mouse wheel, by dragging an empty spot, or with ← →. Choose a {t.dayLabel.toLowerCase()} to open it. Drag an event to another {t.dayLabel.toLowerCase()} or party{#if gaps.size}; shaded cells are {t.dayLabel.toLowerCase()}s a party has nothing for yet{/if}.</p>

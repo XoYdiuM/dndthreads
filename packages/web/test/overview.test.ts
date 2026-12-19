@@ -76,3 +76,38 @@ describe('colors', () => {
     expect(new Store(normalizeV2(fixture())).theme).toBe('light');
   });
 });
+
+describe('scrolling the overview on desktop', () => {
+  const sized = () => {
+    const ov = document.querySelector('.ov') as HTMLElement;
+    Object.defineProperty(ov, 'scrollWidth', { value: 2000, configurable: true });
+    Object.defineProperty(ov, 'clientWidth', { value: 800, configurable: true });
+    ov.scrollLeft = 0;
+    return ov;
+  };
+
+  it('the mouse wheel scrolls sideways, and leaves the page alone at the end', () => {
+    render(App, { store });
+    const ov = sized();
+    const w1 = new WheelEvent('wheel', { deltaY: 120, bubbles: true, cancelable: true });
+    ov.dispatchEvent(w1);
+    expect(ov.scrollLeft).toBe(120);
+    expect(w1.defaultPrevented).toBe(true);
+    ov.scrollLeft = 1200;
+    const w2 = new WheelEvent('wheel', { deltaY: 120, bubbles: true, cancelable: true });
+    ov.dispatchEvent(w2);
+    expect(w2.defaultPrevented).toBe(false);
+  });
+
+  it('dragging an empty spot pans', () => {
+    render(App, { store });
+    const ov = sized();
+    ov.scrollLeft = 500;
+    const cell = ovcell('A', 5);
+    cell.dispatchEvent(pointer('pointerdown', 400, 100));
+    cell.dispatchEvent(pointer('pointermove', 300, 100));
+    cell.dispatchEvent(pointer('pointerup', 300, 100));
+    expect(ov.scrollLeft).toBe(600);
+    expect(store.t.events.find((e) => e.id === 'a3')).toMatchObject({ lane: 'A', day: 3 });
+  });
+});

@@ -114,7 +114,8 @@ h2 { font-size: 1.15rem; }
 .vtab.on { color: var(--ink); border-bottom-color: var(--hl-edge); }
 
 /* overview: lanes across days */
-.ov { overflow-x: auto; margin-top: 8px; padding-bottom: 6px; scrollbar-color: var(--rule) transparent; }
+.ov { overflow-x: auto; overscroll-behavior-x: contain; margin-top: 8px; cursor: grab; padding-bottom: 6px; scrollbar-color: var(--rule) transparent; }
+.ov.panning { cursor: grabbing; user-select: none; }
 .ovgrid { display: grid; grid-template-columns: 150px repeat(var(--days), 136px); width: max-content; }
 .ovcorner, .lanehead { position: sticky; left: 0; z-index: 3; background: var(--ground); }
 .ovcorner { color: var(--muted); font-size: .85rem; padding: 8px 8px 4px 0; }
