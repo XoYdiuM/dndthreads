@@ -1,0 +1,84 @@
+<script lang="ts">
+  import { Store } from './lib/store.svelte';
+  import { drag } from './lib/drag.svelte';
+  import { eventCount } from '@core/v2/index.ts';
+  import DayView from './DayView.svelte';
+
+  let { store = new Store() }: { store?: Store } = $props();
+
+  let fileInput: HTMLInputElement;
+  const t = $derived(store.t);
+  const dayWord = $derived(t.dayLabel || 'Day');
+  const counts = $derived(Array.from({ length: t.dayCount }, (_, i) => t.lanes.reduce((n, l) => n + eventCount(t, l.id, i + 1), 0)));
+
+  function openFile(e: Event) {
+    const f = (e.target as HTMLInputElement).files?.[0];
+    if (!f) return;
+    f.text().then((txt) => store.load(txt));
+    (e.target as HTMLInputElement).value = '';
+  }
+
+  function saveFile(format: 'v2' | 'v1') {
+    const name = (t.title || 'timeline').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + (format === 'v1' ? '-v1' : '') + '.json';
+    const url = URL.createObjectURL(new Blob([store.fileText(format)], { type: 'application/json' }));
+    const a = Object.assign(document.createElement('a'), { href: url, download: name });
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    store.say(`Saved ${name}.`);
+  }
+
+  function copyFile() {
+    navigator.clipboard?.writeText(store.fileText('v2')).then(
+      () => store.say('Copied the timeline. Paste it into a .json file to keep it.'),
+      () => store.say('Couldn’t copy here. Try Save file.'),
+    );
+  }
+
+  function onKey(e: KeyboardEvent) {
+    const typing = (e.target as HTMLElement).closest('input, textarea, select, [contenteditable]');
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && !typing) { e.preventDefault(); store.undo(); }
+    else if (!typing && e.key === 'ArrowLeft') store.goTo(store.day - 1);
+    else if (!typing && e.key === 'ArrowRight') store.goTo(store.day + 1);
+  }
+
+  const dayKey = (d: number) => 'day:' + d;
+  const isOver = (d: number) => drag.active && drag.over?.key === dayKey(d);
+</script>
+
+<svelte:window onkeydown={onKey} />
+
+<header class="top">
+  <div class="title">
+    <h1>{t.title}</h1>
+    {#if t.subtitle}<p class="sub">{t.subtitle}</p>{/if}
+  </div>
+  <div class="tools">
+    <button class="btn" onclick={() => store.undo()} disabled={!store.canUndo} title="Undo (Ctrl+Z)">Undo</button>
+    <button class="btn" onclick={() => fileInput.click()}>Open file…</button>
+    <input bind:this={fileInput} type="file" accept=".json,application/json" hidden onchange={openFile} />
+    <button class="btn" onclick={() => saveFile('v2')}>Save file</button>
+    <button class="btn" onclick={copyFile}>Copy file</button>
+  </div>
+</header>
+
+<nav class="days" aria-label="Choose a day">
+  <button class="step" class:over={isOver(store.day - 1)} data-drop="day" data-key={dayKey(store.day - 1)} data-day={store.day - 1}
+    onclick={() => store.goTo(store.day - 1)} disabled={store.day <= 1} aria-label="Previous {dayWord.toLowerCase()}">‹</button>
+  <label class="pick">
+    <span class="visually-hidden">{dayWord}</span>
+    <select value={store.day} onchange={(e) => store.goTo(+(e.target as HTMLSelectElement).value)}>
+      {#each counts as n, i (i)}
+        <option value={i + 1}>{dayWord} {i + 1}{n ? ` · ${n} event${n > 1 ? 's' : ''}` : ''}</option>
+      {/each}
+    </select>
+  </label>
+  <button class="step" class:over={isOver(store.day + 1)} data-drop="day" data-key={dayKey(store.day + 1)} data-day={store.day + 1}
+    onclick={() => store.goTo(store.day + 1)} disabled={store.day >= t.dayCount && !drag.active} aria-label="Next {dayWord.toLowerCase()}">›</button>
+  {#if drag.active && drag.kind === 'event'}<span class="hint">Drop on ‹ or › to move it a {dayWord.toLowerCase()}</span>{/if}
+</nav>
+
+<main>
+  <DayView {store} />
+</main>
+
+{#if store.toast}<div class="toast" role="status">{store.toast}</div>{/if}

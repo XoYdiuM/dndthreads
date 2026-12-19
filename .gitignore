@@ -15,3 +15,5 @@ legacy/devkit/threads.html
 legacy/devkit/test.cjs
 legacy/devkit/test3.cjs
 docs/
+dist-web/
+dist-web-single/

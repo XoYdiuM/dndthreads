@@ -1,0 +1,742 @@
+{
+ "format": "threads-timeline",
+ "version": 1,
+ "id": "tl-salt-road-example",
+ "title": "The Salt Road",
+ "subtitle": "An example campaign for Threads: three parties, one coast, and two places where time runs strangely. Choose Edit to try things out, or New timeline to start your own.",
+ "dayLabel": "Day",
+ "dayCount": 16,
+ "updated": "2026-09-26T16:05:30.000Z",
+ "lanes": [
+  {
+   "id": "A",
+   "name": "The Lantern Company",
+   "color": "#B5523B",
+   "now": 14,
+   "roster": true
+  },
+  {
+   "id": "B",
+   "name": "The Gull Street Crew",
+   "color": "#2F6F8F",
+   "now": 14,
+   "roster": true
+  },
+  {
+   "id": "C",
+   "name": "The Thornwalkers",
+   "color": "#5E7F3A",
+   "now": 13,
+   "roster": true
+  },
+  {
+   "id": "W",
+   "name": "World events",
+   "color": "#8A7A5C",
+   "now": null,
+   "roster": false
+  }
+ ],
+ "events": [
+  {
+   "id": "e-a1",
+   "lane": "A",
+   "day": 1,
+   "title": "The lantern-keeper’s summons",
+   "where": "Harrowgate, the Lantern Guildhall",
+   "status": "confirmed",
+   "summary": "Old Borin calls in the company: the lighthouses along the Salt Road have gone dark, one by one, and the Guild wants to know why.",
+   "beats": [
+    "Borin lays out the map: seven lighthouses, four already dark",
+    "Tamsin recognizes the Guild seal on a letter nobody admits sending",
+    "The company agrees to walk the road and relight what they can"
+   ],
+   "quotes": [
+    {
+     "who": "Old Borin",
+     "text": "A dark lighthouse is a promise broken. Seven of them is a declaration."
+    }
+   ],
+   "notes": "",
+   "secret": ""
+  },
+  {
+   "id": "e-a2",
+   "lane": "A",
+   "day": 2,
+   "title": "Out through the salt gate",
+   "where": "The Salt Road, mile one",
+   "status": "confirmed",
+   "summary": "The company leaves Harrowgate at dawn, the same morning the tide fails to come in.",
+   "beats": [
+    "Wren buys a map from a pedlar who swears the third lighthouse is haunted",
+    "Kestrel spots someone following them from the city walls"
+   ],
+   "quotes": [],
+   "notes": "",
+   "secret": ""
+  },
+  {
+   "id": "e-a4",
+   "lane": "A",
+   "day": 4,
+   "title": "The drowned waystation",
+   "where": "The Salt Road, the Brinewell waystation",
+   "status": "confirmed",
+   "summary": "The first waystation is flooded to the rafters, though it hasn’t rained in weeks.",
+   "beats": [
+    "They find the keeper’s logbook, water-stained but readable",
+    "The last entry names a visitor: “a woman with a lantern that gives no light”"
+   ],
+   "quotes": [
+    {
+     "who": "Wren",
+     "text": "Water doesn’t climb stairs on its own."
+    }
+   ],
+   "notes": "",
+   "secret": ""
+  },
+  {
+   "id": "e-a6",
+   "lane": "A",
+   "day": 6,
+   "title": "Letters from Gull Street",
+   "where": "Brinewell, the ferry landing",
+   "status": "confirmed",
+   "summary": "A runner brings a letter from the Gull Street Crew: they’re chasing the same trouble from the sea side.",
+   "beats": [
+    "Pip’s letter describes the tide pulling away from the harbor like a breath held",
+    "Kestrel knows Pip from the old days, and goes quiet"
+   ],
+   "quotes": [],
+   "notes": "",
+   "secret": ""
+  },
+  {
+   "id": "e-a7",
+   "lane": "A",
+   "day": 7,
+   "title": "Kestrel goes her own way",
+   "where": "Brinewell, the ferry landing",
+   "status": "confirmed",
+   "summary": "Kestrel takes the ferry back to Harrowgate to join the Gull Street Crew. She says they’ll need someone who knows the docks.",
+   "beats": [
+    "A tense farewell with Tamsin",
+    "Borin gives her the Guild’s spare lantern"
+   ],
+   "quotes": [
+    {
+     "who": "Kestrel",
+     "text": "You walk the road. I’ll watch the water. We’ll meet in the middle."
+    }
+   ],
+   "notes": "",
+   "secret": ""
+  },
+  {
+   "id": "e-a8",
+   "lane": "A",
+   "day": 8,
+   "title": "The toll bridge at Marrow Ford",
+   "where": "Marrow Ford",
+   "status": "confirmed",
+   "summary": "Someone has barricaded the only bridge across the Marrow, and they’re not asking for coin.",
+   "beats": [
+    "The bridge-wardens have been replaced by strangers in gray",
+    "Tamsin talks their way into a night’s truce"
+   ],
+   "quotes": [],
+   "notes": "",
+   "secret": ""
+  },
+  {
+   "id": "e-a11",
+   "lane": "A",
+   "day": 11,
+   "title": "Holding the bridge",
+   "where": "Marrow Ford",
+   "status": "confirmed",
+   "summary": "The gray wardens attack at the height of the Festival of Tides. Old Borin holds the bridge so the others can cross.",
+   "beats": [
+    "Wren relights the ford’s beacon under fire",
+    "Borin falls holding the bridge, lantern in hand",
+    "The gray wardens scatter when the beacon catches"
+   ],
+   "quotes": [
+    {
+     "who": "Old Borin",
+     "text": "Go on. Somebody has to be the light."
+    }
+   ],
+   "notes": "",
+   "secret": ""
+  },
+  {
+   "id": "e-a13",
+   "lane": "A",
+   "day": 13,
+   "title": "Out of the Sleeping Court",
+   "where": "The Salt Road, the edge of the Hollow Wood",
+   "status": "confirmed",
+   "summary": "Two travellers stumble out of the tree line onto the road: the Thornwalkers, who have been gone far longer than they think.",
+   "beats": [
+    "Isolde insists only a few days have passed",
+    "Tamsin shows her the date on Borin’s grave marker",
+    "Isolde asks to join the company"
+   ],
+   "quotes": [],
+   "notes": "",
+   "secret": ""
+  },
+  {
+   "id": "e-a14",
+   "lane": "A",
+   "day": 14,
+   "title": "Council at the Tidewater Inn",
+   "where": "Tidewater, the Tidewater Inn",
+   "status": "confirmed",
+   "summary": "Both companies meet for the first time and compare everything they know.",
+   "beats": [
+    "The woman with the dark lantern has been seen on the road and at sea",
+    "The lighthouses are going out in the order of an old sea-shanty"
+   ],
+   "quotes": [
+    {
+     "who": "Tamsin",
+     "text": "So we’re not following her. We’re following a song."
+    }
+   ],
+   "notes": "",
+   "secret": ""
+  },
+  {
+   "id": "e-a16",
+   "lane": "A",
+   "day": 16,
+   "title": "The Salt Road opens",
+   "where": "Tidewater",
+   "status": "upcoming",
+   "summary": "The plan is to relight all seven lighthouses in one night, singing the shanty backwards.",
+   "beats": [],
+   "quotes": [],
+   "notes": "",
+   "secret": ""
+  },
+  {
+   "id": "e-b1",
+   "lane": "B",
+   "day": 1,
+   "title": "A job on Gull Street",
+   "where": "Harrowgate docks",
+   "status": "confirmed",
+   "summary": "The harbormaster hires Pip’s crew to find out why ships keep running aground on a harbor with no rocks.",
+   "beats": [
+    "Doss finds fresh scrape marks on a hull, as if the seabed rose to meet it"
+   ],
+   "quotes": [
+    {
+     "who": "Pip",
+     "text": "No rocks, no storms, and three wrecks in a week. Somebody’s lying to the sea."
+    }
+   ],
+   "notes": "",
+   "secret": ""
+  },
+  {
+   "id": "e-b3",
+   "lane": "B",
+   "day": 3,
+   "title": "Marguerite signs on",
+   "where": "Harrowgate, the Gull and Anchor",
+   "status": "confirmed",
+   "summary": "Marguerite, a retired diver with a debt to the harbormaster, joins the crew.",
+   "beats": [
+    "She’s the only one who has dived the harbor since the tide failed"
+   ],
+   "quotes": [],
+   "notes": "",
+   "secret": ""
+  },
+  {
+   "id": "e-b6",
+   "lane": "B",
+   "day": 6,
+   "title": "A letter to the Lantern Company",
+   "where": "Harrowgate docks",
+   "status": "confirmed",
+   "summary": "Pip writes to the Lantern Company after hearing they’re on the Salt Road.",
+   "beats": [],
+   "quotes": [],
+   "notes": "",
+   "secret": ""
+  },
+  {
+   "id": "e-b7",
+   "lane": "B",
+   "day": 7,
+   "title": "A new face",
+   "where": "Harrowgate docks",
+   "status": "confirmed",
+   "summary": "Kestrel arrives off the ferry and signs on with the crew.",
+   "beats": [
+    "Pip and Kestrel have history, and neither says what it is"
+   ],
+   "quotes": [],
+   "notes": "",
+   "secret": ""
+  },
+  {
+   "id": "e-b9-1",
+   "lane": "B",
+   "day": 9,
+   "title": "Down the Moonpool",
+   "where": "The Moonpool, beneath Harrowgate harbor",
+   "status": "confirmed",
+   "summary": "Marguerite leads the crew through a hidden pool under the harbor, into a drowned market where time runs fast.",
+   "beats": [
+    "The water closes over them and doesn’t feel wet"
+   ],
+   "quotes": [],
+   "notes": "",
+   "secret": ""
+  },
+  {
+   "id": "e-b9-2",
+   "lane": "B",
+   "day": 9,
+   "title": "The market of hours",
+   "where": "The drowned market",
+   "status": "confirmed",
+   "summary": "Stalls sell hours, days and years in stoppered bottles. Doss trades a bad memory for a map.",
+   "beats": [
+    "A vendor offers Pip “the afternoon you lost”",
+    "Kestrel buys nothing and watches everything"
+   ],
+   "quotes": [
+    {
+     "who": "Market vendor",
+     "text": "Everyone down here is in a hurry. Up there, you have all the time in the world."
+    }
+   ],
+   "notes": "",
+   "secret": "",
+   "sub": 2
+  },
+  {
+   "id": "e-b9-3",
+   "lane": "B",
+   "day": 9,
+   "title": "A bargain with the Tide Queen",
+   "where": "The Tide Queen’s pavilion",
+   "status": "confirmed",
+   "summary": "The Tide Queen admits she lent the tide to someone and never got it back.",
+   "beats": [
+    "The borrower carried a lantern that gave no light",
+    "The Queen will return the harbor if they bring her the lantern"
+   ],
+   "quotes": [],
+   "notes": "",
+   "secret": "",
+   "sub": 3
+  },
+  {
+   "id": "e-b10-1",
+   "lane": "B",
+   "day": 10,
+   "title": "Back through the water",
+   "where": "The Moonpool",
+   "status": "confirmed",
+   "summary": "Three days there, a single day here. The crew surfaces with the Queen’s bargain and a map of the sea-lighthouses.",
+   "beats": [],
+   "quotes": [],
+   "notes": "",
+   "secret": ""
+  },
+  {
+   "id": "e-b14",
+   "lane": "B",
+   "day": 14,
+   "title": "Council at the Tidewater Inn",
+   "where": "Tidewater, the Tidewater Inn",
+   "status": "confirmed",
+   "summary": "The crew sails into Tidewater to meet the Lantern Company.",
+   "beats": [],
+   "quotes": [],
+   "notes": "",
+   "secret": ""
+  },
+  {
+   "id": "e-b15",
+   "lane": "B",
+   "day": 15,
+   "title": "Something at the lighthouse",
+   "where": "Tidewater lighthouse",
+   "status": "placeholder",
+   "summary": "Marguerite has seen lights in the drowned lighthouse. Details still to come.",
+   "beats": [],
+   "quotes": [],
+   "notes": "",
+   "secret": ""
+  },
+  {
+   "id": "e-c1",
+   "lane": "C",
+   "day": 1,
+   "title": "Into the Hollow Wood",
+   "where": "The Hollow Wood",
+   "status": "confirmed",
+   "summary": "Isolde and Fennick go looking for a missing woodcutter in a forest the maps leave blank.",
+   "beats": [
+    "The path behind them closes like a curtain"
+   ],
+   "quotes": [],
+   "notes": "",
+   "secret": ""
+  },
+  {
+   "id": "e-c3",
+   "lane": "C",
+   "day": 3,
+   "title": "The ring of standing stones",
+   "where": "The Hollow Wood, the Nine Maidens",
+   "status": "confirmed",
+   "summary": "A ring of stones hums when they step inside. Fennick counts ten stones where there should be nine.",
+   "beats": [],
+   "quotes": [
+    {
+     "who": "Fennick",
+     "text": "I’m not saying it moved. I’m saying I’d like to leave before it does again."
+    }
+   ],
+   "notes": "",
+   "secret": ""
+  },
+  {
+   "id": "e-c5",
+   "lane": "C",
+   "day": 5,
+   "title": "The Sleeping Court",
+   "where": "The Sleeping Court",
+   "status": "confirmed",
+   "summary": "They are welcomed to a feast in a hall where time runs slowly; a single night there lasts four days outside.",
+   "beats": [
+    "The courtiers dance without ever finishing a step",
+    "The woodcutter is there, and he doesn’t want to leave",
+    "Fennick is taken by the Court at dawn"
+   ],
+   "quotes": [
+    {
+     "who": "The Sleeping Queen",
+     "text": "Stay the night. There’s no hurry here."
+    }
+   ],
+   "notes": "",
+   "secret": ""
+  },
+  {
+   "id": "e-c9",
+   "lane": "C",
+   "day": 9,
+   "title": "The second night of the Court",
+   "where": "The Sleeping Court",
+   "status": "confirmed",
+   "summary": "Isolde bargains for Fennick with a song, and learns the Court’s last guest carried a lantern that gave no light.",
+   "beats": [
+    "Isolde sings until the Court falls asleep",
+    "Fennick is returned, remembering nothing"
+   ],
+   "quotes": [],
+   "notes": "",
+   "secret": ""
+  },
+  {
+   "id": "e-c13",
+   "lane": "C",
+   "day": 13,
+   "title": "Out of the Sleeping Court",
+   "where": "The edge of the Hollow Wood",
+   "status": "confirmed",
+   "summary": "The Thornwalkers walk out of the wood onto the Salt Road and into the Lantern Company.",
+   "beats": [
+    "Isolde joins the Lantern Company",
+    "Fennick stays behind to guide the woodcutter home"
+   ],
+   "quotes": [],
+   "notes": "",
+   "secret": ""
+  },
+  {
+   "id": "e-w2",
+   "lane": "W",
+   "day": 2,
+   "title": "The tide fails",
+   "where": "The whole coast",
+   "status": "confirmed",
+   "summary": "From Harrowgate to Tidewater, the sea pulls back a hundred yards and stays there.",
+   "beats": [],
+   "quotes": [],
+   "notes": "",
+   "secret": ""
+  },
+  {
+   "id": "e-w8",
+   "lane": "W",
+   "day": 8,
+   "title": "Storm season comes early",
+   "where": "The coast road",
+   "status": "confirmed",
+   "summary": "Gray storms roll in off the dry seabed, though there’s no water left to feed them.",
+   "beats": [],
+   "quotes": [],
+   "notes": "",
+   "secret": ""
+  },
+  {
+   "id": "e-w11",
+   "lane": "W",
+   "day": 11,
+   "title": "Festival of Tides",
+   "where": "Every harbor town",
+   "status": "confirmed",
+   "summary": "The coast holds its festival anyway, lighting lanterns for a tide that doesn’t come.",
+   "beats": [],
+   "quotes": [],
+   "notes": "",
+   "secret": ""
+  },
+  {
+   "id": "e-w15",
+   "lane": "W",
+   "day": 15,
+   "title": "Bells in Harrowgate",
+   "where": "Harrowgate",
+   "status": "upcoming",
+   "summary": "Rumor says the Guild will ring every bell in the city on the night the lighthouses are relit.",
+   "beats": [],
+   "quotes": [],
+   "notes": "",
+   "secret": ""
+  }
+ ],
+ "crossings": [
+  {
+   "id": "x-letter",
+   "from": {
+    "lane": "B",
+    "day": 6
+   },
+   "to": {
+    "lane": "A",
+    "day": 6
+   },
+   "text": "Pip’s letter reaches the Lantern Company at Brinewell"
+  },
+  {
+   "id": "x-kestrel",
+   "from": {
+    "lane": "A",
+    "day": 7
+   },
+   "to": {
+    "lane": "B",
+    "day": 7
+   },
+   "text": "Kestrel leaves the Lantern Company for the Gull Street Crew"
+  },
+  {
+   "id": "x-wood",
+   "from": {
+    "lane": "C",
+    "day": 13
+   },
+   "to": {
+    "lane": "A",
+    "day": 13
+   },
+   "text": "The Thornwalkers walk out of the Hollow Wood and into the Lantern Company"
+  },
+  {
+   "id": "x-inn",
+   "from": {
+    "lane": "A",
+    "day": 14
+   },
+   "to": {
+    "lane": "B",
+    "day": 14
+   },
+   "text": "Both companies meet at the Tidewater Inn"
+  }
+ ],
+ "spans": [
+  {
+   "id": "s-siege",
+   "lane": "A",
+   "from": 8,
+   "to": 11,
+   "label": "Stand-off at Marrow Ford",
+   "color": "#C9A227",
+   "flux": null
+  },
+  {
+   "id": "s-moonpool",
+   "lane": "B",
+   "from": 9,
+   "to": 10,
+   "label": "Beneath the Moonpool",
+   "color": "#3E8FB0",
+   "flux": {
+    "mode": "fast",
+    "n": 3,
+    "start": 1
+   }
+  },
+  {
+   "id": "s-court",
+   "lane": "C",
+   "from": 5,
+   "to": 12,
+   "label": "The Sleeping Court",
+   "color": "#8A6FD0",
+   "flux": {
+    "mode": "slow",
+    "n": 4,
+    "start": 1
+   }
+  }
+ ],
+ "dayNotes": {
+  "1": "Session zero. Each party starts in a different place; their threads cross as the lighthouses go dark.",
+  "11": "The Festival of Tides falls on the same night as the fight at Marrow Ford."
+ },
+ "characters": [
+  {
+   "id": "c-wren",
+   "name": "Wren",
+   "memberships": [
+    {
+     "lane": "A",
+     "from": 1,
+     "to": null,
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "c-tamsin",
+   "name": "Tamsin",
+   "memberships": [
+    {
+     "lane": "A",
+     "from": 1,
+     "to": null,
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "c-borin",
+   "name": "Old Borin",
+   "memberships": [
+    {
+     "lane": "A",
+     "from": 1,
+     "to": 11,
+     "note": "falls holding the bridge"
+    }
+   ]
+  },
+  {
+   "id": "c-kestrel",
+   "name": "Kestrel",
+   "memberships": [
+    {
+     "lane": "A",
+     "from": 1,
+     "to": 7,
+     "note": ""
+    },
+    {
+     "lane": "B",
+     "from": 7,
+     "to": null,
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "c-pip",
+   "name": "Pip",
+   "memberships": [
+    {
+     "lane": "B",
+     "from": 1,
+     "to": null,
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "c-doss",
+   "name": "Doss",
+   "memberships": [
+    {
+     "lane": "B",
+     "from": 1,
+     "to": null,
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "c-marguerite",
+   "name": "Marguerite",
+   "memberships": [
+    {
+     "lane": "B",
+     "from": 3,
+     "to": null,
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "c-isolde",
+   "name": "Isolde",
+   "memberships": [
+    {
+     "lane": "C",
+     "from": 1,
+     "to": 13,
+     "note": ""
+    },
+    {
+     "lane": "A",
+     "from": 13,
+     "to": null,
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "c-fennick",
+   "name": "Fennick",
+   "memberships": [
+    {
+     "lane": "C",
+     "from": 1,
+     "to": 5,
+     "note": "taken by the Sleeping Court"
+    },
+    {
+     "lane": "C",
+     "from": 9,
+     "to": 13,
+     "note": "stays to guide the woodcutter home"
+    }
+   ]
+  }
+ ],
+ "publishedAt": "2026-09-26T16:05:30.000Z"
+}
