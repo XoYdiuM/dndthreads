@@ -105,7 +105,9 @@ export function draggable(node: HTMLElement, opts: DragOptions) {
 
   function down(e: PointerEvent) {
     if (o.disabled || e.button > 0) return;
-    if ((e.target as HTMLElement).closest('button, input, textarea, select, a, [contenteditable]')) return;
+    // controls inside the item keep working; the item itself may be a button
+    const control = (e.target as HTMLElement).closest('button, input, textarea, select, a, [contenteditable]');
+    if (control && control !== node && node.contains(control)) return;
     startX = e.clientX; startY = e.clientY; pointerId = e.pointerId; pending = true;
     if (e.pointerType !== 'mouse') {
       timer = setTimeout(() => { if (pending) { node.setPointerCapture(pointerId); begin(startX, startY); } }, HOLD_MS);

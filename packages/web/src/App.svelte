@@ -3,6 +3,7 @@
   import { drag } from './lib/drag.svelte';
   import { eventCount } from '@core/v2/index.ts';
   import DayView from './DayView.svelte';
+  import Overview from './Overview.svelte';
 
   let { store = new Store() }: { store?: Store } = $props();
 
@@ -37,9 +38,11 @@
   function onKey(e: KeyboardEvent) {
     const typing = (e.target as HTMLElement).closest('input, textarea, select, [contenteditable]');
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && !typing) { e.preventDefault(); store.undo(); }
-    else if (!typing && e.key === 'ArrowLeft') store.goTo(store.day - 1);
-    else if (!typing && e.key === 'ArrowRight') store.goTo(store.day + 1);
+    else if (!typing && store.view === 'day' && e.key === 'ArrowLeft') store.goTo(store.day - 1);
+    else if (!typing && store.view === 'day' && e.key === 'ArrowRight') store.goTo(store.day + 1);
   }
+
+  $effect(() => { document.documentElement.dataset.theme = store.theme; });
 
   const dayKey = (d: number) => 'day:' + d;
   const isOver = (d: number) => drag.active && drag.over?.key === dayKey(d);
@@ -58,9 +61,17 @@
     <input bind:this={fileInput} type="file" accept=".json,application/json" hidden onchange={openFile} />
     <button class="btn" onclick={() => saveFile('v2')}>Save file</button>
     <button class="btn" onclick={copyFile}>Copy file</button>
+    <button class="btn" onclick={() => store.setPrefs({ theme: store.theme === 'dark' ? 'light' : 'dark' })}
+      aria-label="Switch to {store.theme === 'dark' ? 'light' : 'dark'} colors">{store.theme === 'dark' ? 'Light' : 'Dark'}</button>
   </div>
 </header>
 
+<div class="views" role="tablist" aria-label="View">
+  <button role="tab" class="vtab" class:on={store.view === 'overview'} aria-selected={store.view === 'overview'} onclick={() => store.setPrefs({ view: 'overview' })}>All {dayWord.toLowerCase()}s</button>
+  <button role="tab" class="vtab" class:on={store.view === 'day'} aria-selected={store.view === 'day'} onclick={() => store.setPrefs({ view: 'day' })}>{dayWord} {store.day}</button>
+</div>
+
+{#if store.view === 'day'}
 <nav class="days" aria-label="Choose a day">
   <button class="step" class:over={isOver(store.day - 1)} data-drop="day" data-key={dayKey(store.day - 1)} data-day={store.day - 1}
     onclick={() => store.goTo(store.day - 1)} disabled={store.day <= 1} aria-label="Previous {dayWord.toLowerCase()}">‹</button>
@@ -76,9 +87,14 @@
     onclick={() => store.goTo(store.day + 1)} disabled={store.day >= t.dayCount && !drag.active} aria-label="Next {dayWord.toLowerCase()}">›</button>
   {#if drag.active && drag.kind === 'event'}<span class="hint">Drop on ‹ or › to move it a {dayWord.toLowerCase()}</span>{/if}
 </nav>
+{/if}
 
 <main>
-  <DayView {store} />
+  {#if store.view === 'day'}
+    <DayView {store} />
+  {:else}
+    <Overview {store} onopen={(d) => store.openDay(d)} />
+  {/if}
 </main>
 
 {#if store.toast}<div class="toast" role="status">{store.toast}</div>{/if}

@@ -5,6 +5,7 @@ import { normalizeV2, toV1, type TimelineV2 } from '@core/v2/index.ts';
 import example from '../example.json';
 
 export const STORAGE_KEY = 'threads2-timeline';
+const PREFS_KEY = 'threads2-prefs';
 const V1_KEY = 'threads-workspace-v1';
 
 type Outcome = { ok: boolean; reason?: string } | void | null | false | object;
@@ -28,9 +29,18 @@ export function loadInitial(): TimelineV2 {
   return normalizeV2(example);
 }
 
+type Prefs = { view: 'overview' | 'day'; theme: 'dark' | 'light' };
+function readPrefs(): Prefs {
+  try { const p = JSON.parse(readStorage(PREFS_KEY) || '{}'); return { view: p.view === 'day' ? 'day' : 'overview', theme: p.theme === 'light' ? 'light' : 'dark' }; }
+  catch { return { view: 'overview', theme: 'dark' }; }
+}
+
 export class Store {
   t = $state<TimelineV2>(normalizeV2(example));
   day = $state(1);
+  /** overview (all days) or one day; and the color theme (dark unless chosen otherwise) */
+  view = $state<Prefs['view']>('overview');
+  theme = $state<Prefs['theme']>('dark');
   toast = $state('');
   private undoStack: string[] = [];
   private toastTimer: ReturnType<typeof setTimeout> | undefined;
@@ -38,6 +48,8 @@ export class Store {
 
   constructor(t?: TimelineV2) {
     this.t = t ?? loadInitial();
+    const p = readPrefs();
+    this.view = p.view; this.theme = p.theme;
     this.day = Math.min(this.t.dayCount, Math.max(1, this.firstBusyDay()));
   }
 
@@ -81,6 +93,18 @@ export class Store {
 
   save() {
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(this.t)); } catch { this.say('Couldn’t save in this browser.'); }
+  }
+
+  setPrefs(p: Partial<Prefs>) {
+    if (p.view) this.view = p.view;
+    if (p.theme) this.theme = p.theme;
+    try { localStorage.setItem(PREFS_KEY, JSON.stringify({ view: this.view, theme: this.theme })); } catch { /* fine */ }
+  }
+
+  /** open one day in the day view */
+  openDay(day: number) {
+    this.goTo(day);
+    this.setPrefs({ view: 'day' });
   }
 
   goTo(day: number) {

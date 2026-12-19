@@ -13,6 +13,7 @@ beforeEach(() => {
   localStorage.clear();
   store = new Store(normalizeV2(fixture()));
   store.goTo(3);
+  store.view = 'day';
   // jsdom lacks these
   (Element.prototype as any).setPointerCapture ??= () => {};
   (Element.prototype as any).releasePointerCapture ??= () => {};
