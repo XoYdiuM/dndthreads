@@ -1,7 +1,7 @@
 <script lang="ts">
   // The long view: every lane across every day. Busy days show their first few events
   // and a count; choosing a day opens it in the day view. Drag events between days and lanes.
-  import { addEvent, moveEvent, emptyDays, byPosition, TIME_LABELS, type TimelineEvent } from '@core/v2/index.ts';
+  import { addEvent, emptyDays, byPosition, TIME_LABELS, type TimelineEvent } from '@core/v2/index.ts';
   import type { Store } from './lib/store.svelte';
   import { drag, draggable, type DropTarget } from './lib/drag.svelte';
 
@@ -32,12 +32,7 @@
   const key = (lane: string, day: number) => `ov:${lane}:${day}`;
   const over = (k: string) => drag.active && drag.over?.key === k;
 
-  function drop(id: string, target: DropTarget) {
-    if (target.kind !== 'cell' || !target.lane || !target.day) return;
-    const e = t.events.find((x) => x.id === id);
-    if (!e || (e.lane === target.lane && e.day === target.day)) return;
-    store.edit((tl) => moveEvent(tl, id, { lane: target.lane, day: target.day }), `Moved “${e.title}” to ${t.dayLabel} ${target.day}.`);
-  }
+  const drop = (id: string, target: DropTarget) => store.dropEvent(id, target);
   function finishAdd(lane: string, day: number) {
     const title = adding?.title.trim();
     adding = null;
@@ -97,10 +92,12 @@
     } };
   }
 
-  /** ← and → step a day at a time. */
+  /** ← and → step a day at a time (with the panel open, they change its day). */
   function keys(e: KeyboardEvent) {
-    if ((e.target as HTMLElement).closest('input, textarea, select')) return;
+    if ((e.target as HTMLElement)?.closest?.('input, textarea, select')) return;
+    if (e.key === 'Escape' && store.panel) { store.panel = false; return; }
     if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    if (store.panel) { store.goTo(store.day + (e.key === 'ArrowLeft' ? -1 : 1)); e.preventDefault(); return; }
     const col = scroller.querySelector<HTMLElement>('.dayhead')?.offsetWidth || 136;
     scroller.scrollBy?.({ left: e.key === 'ArrowLeft' ? -col : col, behavior: 'smooth' });
     e.preventDefault();
@@ -113,7 +110,7 @@
   <div class="ovgrid">
     <div class="ovcorner">{t.dayLabel}</div>
     {#each days as d (d)}
-      <button class="dayhead" class:sel={d === store.day} data-dayhead={d} onclick={() => onopen(d)} title={t.dayNotes[d] || `Open ${t.dayLabel.toLowerCase()} ${d}`}>
+      <button class="dayhead" class:sel={d === store.day} aria-pressed={store.panel && d === store.day} data-dayhead={d} onclick={() => onopen(d)} title={t.dayNotes[d] || `Open ${t.dayLabel.toLowerCase()} ${d}`}>
         <span class="dn">{d}</span>
         {#if dayTotals[d - 1]}<span class="dc">{dayTotals[d - 1]}</span>{/if}
         {#if t.dayNotes[d]}<span class="note" aria-label="Has a day note">✎</span>{/if}
@@ -125,11 +122,11 @@
       {#each days as d (d)}
         {@const evs = byCell.get(l.id)?.get(d) || []}
         {@const k = key(l.id, d)}
-        <div class="ovcell" class:over={over(k)} class:gap={gaps.get(l.id)?.has(d)} class:now={l.now === d} class:packed={evs.length > SHOW}
+        <div class="ovcell" class:selcol={store.panel && d === store.day} class:over={over(k)} class:gap={gaps.get(l.id)?.has(d)} class:now={l.now === d} class:packed={evs.length > SHOW}
           style="--lane:{l.color}" data-drop="cell" data-key={k} data-lane={l.id} data-day={d}>
           {#each evs.slice(0, SHOW) as e (e.id)}
             <button class="chip-ev" data-card data-id={e.id} onclick={() => onopen(d)}
-              use:draggable={{ kind: 'event', id: e.id, accepts: ['cell'], onDrop: (tg) => drop(e.id, tg) }}>
+              use:draggable={{ kind: 'event', id: e.id, accepts: ['cell', 'day'], onDrop: (tg) => drop(e.id, tg) }}>
               {#if branchName(e.branch) || e.time}<span class="tag">{[branchName(e.branch), e.time ? TIME_LABELS[e.time] : ''].filter(Boolean).join(' · ')}</span>{/if}
               <span class="et">{e.title}</span>
             </button>

@@ -1,7 +1,8 @@
 // The open timeline, the selected day, undo, and saving to this browser.
 // Every edit goes through edit(): it snapshots for undo, runs a core v2 operation,
 // shows the reason if the operation refused, and saves.
-import { normalizeV2, toV1, type TimelineV2 } from '@core/v2/index.ts';
+import { normalizeV2, toV1, moveEvent, type MoveTo, type Time, type TimelineV2 } from '@core/v2/index.ts';
+import type { DropTarget } from './drag.svelte';
 import example from '../example.json';
 
 export const STORAGE_KEY = 'threads2-timeline';
@@ -41,6 +42,8 @@ export class Store {
   /** overview (all days) or one day; and the color theme (dark unless chosen otherwise) */
   view = $state<Prefs['view']>('overview');
   theme = $state<Prefs['theme']>('dark');
+  /** the overview's side panel (or phone sheet) showing the selected day */
+  panel = $state(false);
   toast = $state('');
   private undoStack: string[] = [];
   private toastTimer: ReturnType<typeof setTimeout> | undefined;
@@ -104,7 +107,39 @@ export class Store {
   /** open one day in the day view */
   openDay(day: number) {
     this.goTo(day);
+    this.panel = false;
     this.setPrefs({ view: 'day' });
+  }
+
+  /** show a day in the overview's side panel, keeping the calendar in view */
+  peek(day: number) {
+    this.goTo(day);
+    this.panel = true;
+  }
+
+  /**
+   * Where a dragged event lands. A calendar cell names a lane and day; a day-view slot
+   * names a lane, group and time on the selected day; a day button moves it a day.
+   */
+  dropEvent(id: string, target: DropTarget) {
+    const e = this.t.events.find((x) => x.id === id);
+    if (!e) return;
+    const label = this.t.dayLabel;
+    if (target.kind === 'day') {
+      const day = target.day!;
+      if (day < 1) return;
+      if (this.edit((t) => moveEvent(t, id, { day }), `Moved “${e.title}” to ${label} ${day}.`)) this.goTo(day);
+      return;
+    }
+    if (target.kind !== 'cell' || !target.lane) return;
+    const day = target.day ?? this.day;
+    const to: MoveTo = { lane: target.lane, day };
+    if (target.day == null) {
+      to.branch = target.branch || null;
+      to.time = target.time === 'anytime' ? null : (target.time as Time);
+      to.index = target.index;
+    } else if (e.lane === target.lane && e.day === day) return;
+    this.edit((t) => moveEvent(t, id, to), day !== e.day ? `Moved “${e.title}” to ${label} ${day}.` : undefined);
   }
 
   goTo(day: number) {

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { untrack } from 'svelte';
   import { Store } from './lib/store.svelte';
   import { drag } from './lib/drag.svelte';
   import { eventCount } from '@core/v2/index.ts';
@@ -36,7 +37,7 @@
   }
 
   function onKey(e: KeyboardEvent) {
-    const typing = (e.target as HTMLElement).closest('input, textarea, select, [contenteditable]');
+    const typing = (e.target as HTMLElement)?.closest?.('input, textarea, select, [contenteditable]');
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && !typing) { e.preventDefault(); store.undo(); }
     else if (!typing && store.view === 'day' && e.key === 'ArrowLeft') store.goTo(store.day - 1);
     else if (!typing && store.view === 'day' && e.key === 'ArrowRight') store.goTo(store.day + 1);
@@ -44,12 +45,30 @@
 
   $effect(() => { document.documentElement.dataset.theme = store.theme; });
 
+  // #day-14 in the address opens day 14 in the panel; the address follows the panel
+  function fromHash() {
+    const m = /^#day-(\d+)$/.exec(location.hash);
+    if (m) { store.setPrefs({ view: 'overview' }); store.peek(+m[1]); }
+  }
+  $effect(() => {
+    untrack(fromHash); // once at start, then only when the address changes
+    window.addEventListener('hashchange', fromHash);
+    return () => window.removeEventListener('hashchange', fromHash);
+  });
+  $effect(() => {
+    const want = store.view === 'overview' && store.panel ? `#day-${store.day}` : '';
+    if (location.hash !== want && (want || /^#day-/.test(location.hash))) {
+      try { history.replaceState(null, '', want || location.pathname + location.search); } catch { /* sandboxed */ }
+    }
+  });
+
   const dayKey = (d: number) => 'day:' + d;
   const isOver = (d: number) => drag.active && drag.over?.key === dayKey(d);
 </script>
 
 <svelte:window onkeydown={onKey} />
 
+<div class="shell" class:withpanel={store.view === 'overview' && store.panel}>
 <header class="top">
   <div class="title">
     <h1>{t.title}</h1>
@@ -93,8 +112,25 @@
   {#if store.view === 'day'}
     <DayView {store} />
   {:else}
-    <Overview {store} onopen={(d) => store.openDay(d)} />
+    <Overview {store} onopen={(d) => store.peek(d)} />
   {/if}
 </main>
+</div>
+
+{#if store.view === 'overview' && store.panel}
+  <aside class="panel" aria-label="{dayWord} {store.day}">
+    <div class="phead">
+      <button class="step" class:over={isOver(store.day - 1)} data-drop="day" data-key={dayKey(store.day - 1)} data-day={store.day - 1}
+        onclick={() => store.goTo(store.day - 1)} disabled={store.day <= 1} aria-label="Previous {dayWord.toLowerCase()}">‹</button>
+      <h2>{dayWord} {store.day}</h2>
+      <button class="step" class:over={isOver(store.day + 1)} data-drop="day" data-key={dayKey(store.day + 1)} data-day={store.day + 1}
+        onclick={() => store.goTo(store.day + 1)} disabled={store.day >= t.dayCount && !drag.active} aria-label="Next {dayWord.toLowerCase()}">›</button>
+      <span class="grow"></span>
+      <button class="btn small quiet" onclick={() => store.openDay(store.day)}>Full view</button>
+      <button class="btn small quiet close" onclick={() => (store.panel = false)} aria-label="Close">×</button>
+    </div>
+    <div class="pbody"><DayView {store} compact /></div>
+  </aside>
+{/if}
 
 {#if store.toast}<div class="toast" role="status">{store.toast}</div>{/if}

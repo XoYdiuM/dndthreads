@@ -37,12 +37,72 @@ describe('the overview', () => {
     expect(within(ovcell('B', 8)).getByRole('button', { name: '+1 more' })).toBeTruthy();
   });
 
-  it('choosing a day opens it in the day view', async () => {
+  it('choosing a day opens it in a side panel, keeping the calendar', async () => {
     render(App, { store });
+    await fireEvent.click(document.querySelector('[data-dayhead="3"]')!);
+    expect(store.view).toBe('overview');
+    expect(store.panel).toBe(true);
+    const panel = screen.getByRole('complementary', { name: 'Day 3' });
+    expect(within(panel).getByText('Alpha storm')).toBeTruthy();
+    expect(within(panel).getByText('Beta meets Cara')).toBeTruthy();
+    expect(document.querySelectorAll('.lanehead')).toHaveLength(3);
+    expect(ovcell('A', 3).classList.contains('selcol')).toBe(true);
+  });
+
+  it('the panel steps through days, closes with Esc, and opens the full view', async () => {
+    render(App, { store });
+    await fireEvent.click(document.querySelector('[data-dayhead="3"]')!);
+    await fireEvent.click(within(screen.getByRole('complementary')).getByLabelText('Next day'));
+    expect(screen.getByRole('complementary', { name: 'Day 4' })).toBeTruthy();
+    await fireEvent.keyDown(window, { key: 'ArrowRight' });
+    expect(store.day).toBe(5);
+    await fireEvent.keyDown(window, { key: 'Escape' });
+    expect(screen.queryByRole('complementary')).toBeNull();
     await fireEvent.click(document.querySelector('[data-dayhead="6"]')!);
+    await fireEvent.click(screen.getByRole('button', { name: 'Full view' }));
     expect(store.view).toBe('day');
     expect(store.day).toBe(6);
-    expect(screen.getByRole('tab', { name: 'Day 6' }).getAttribute('aria-selected')).toBe('true');
+  });
+
+  it('drag from the panel onto another day in the calendar', async () => {
+    render(App, { store });
+    await fireEvent.click(document.querySelector('[data-dayhead="3"]')!);
+    const target = ovcell('A', 7);
+    document.elementFromPoint = () => target;
+    const c = within(screen.getByRole('complementary')).getByText('Alpha storm').closest('[data-card]') as HTMLElement;
+    c.dispatchEvent(pointer('pointerdown', 900, 200));
+    c.dispatchEvent(pointer('pointermove', 300, 200));
+    c.dispatchEvent(pointer('pointerup', 300, 200));
+    await tick();
+    expect(store.t.events.find((e) => e.id === 'a3')).toMatchObject({ lane: 'A', day: 7 });
+    expect(store.panel).toBe(true);
+  });
+
+  it('drag from the calendar into a time slot in the panel', async () => {
+    render(App, { store });
+    await fireEvent.click(document.querySelector('[data-dayhead="3"]')!);
+    const chip = within(ovcell('W', 2)).getByText('Comet').closest('button')!;
+    chip.dispatchEvent(pointer('pointerdown', 100, 300));
+    chip.dispatchEvent(pointer('pointermove', 140, 300));
+    await tick(); // empty times appear in the panel while dragging
+    const slot = document.querySelector('.panel [data-drop="cell"][data-lane="W"][data-time="night"]') as HTMLElement;
+    expect(slot).toBeTruthy();
+    document.elementFromPoint = () => slot;
+    chip.dispatchEvent(pointer('pointermove', 900, 300));
+    chip.dispatchEvent(pointer('pointerup', 900, 300));
+    await tick();
+    expect(store.t.events.find((e) => e.id === 'w2')).toMatchObject({ day: 3, time: 'night' });
+  });
+
+  it('the panel adds an event at a chosen time', async () => {
+    render(App, { store });
+    await fireEvent.click(document.querySelector('[data-dayhead="3"]')!);
+    const panel = screen.getByRole('complementary');
+    await fireEvent.click(within(panel).getByLabelText('Add an event: Beta, Evening'));
+    const input = within(panel).getByLabelText('New event title') as HTMLInputElement;
+    await fireEvent.input(input, { target: { value: 'Supper' } });
+    await fireEvent.submit(input.closest('form')!);
+    expect(store.t.events.find((e) => e.title === 'Supper')).toMatchObject({ lane: 'B', day: 3, time: 'evening' });
   });
 
   it('marks days a party has nothing for', () => {

@@ -139,7 +139,36 @@ h2 { font-size: 1.15rem; }
 .ovcell .add { min-height: 22px; font-size: 1rem; }
 .ovhelp { color: var(--muted); font-size: .9rem; }
 
+/* side panel (desktop) / bottom sheet (phone) with the selected day */
+.shell.withpanel { margin-right: min(460px, 42vw); }
+.panel { position: fixed; top: 0; right: 0; bottom: 0; width: min(460px, 42vw); z-index: 30; display: flex; flex-direction: column; background: var(--ground); border-left: 1px solid var(--rule); box-shadow: -8px 0 24px rgba(0,0,0,.3); animation: slidein .18s ease-out; }
+.phead { display: flex; align-items: center; gap: 6px; padding: 10px 12px; border-bottom: 1px solid var(--rule); }
+.phead h2 { font-size: 1.25rem; }
+.phead .grow { flex: 1; }
+.phead .close { font-size: 1.4rem; line-height: 1; width: 40px; }
+.pbody { overflow-y: auto; overscroll-behavior: contain; padding: 10px 12px 60px; flex: 1; }
+.ovcell.selcol { background: var(--field); }
+@keyframes slidein { from { transform: translateX(100%); } }
+@keyframes slideup { from { transform: translateY(100%); } }
+@media (prefers-reduced-motion: reduce) { .panel { animation: none; } }
+
+/* the day stacked in one column (panel, sheet) */
+.stack { display: flex; flex-direction: column; gap: 14px; }
+.track .head { border-radius: 0 0 10px 10px; }
+.srow { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 8px; }
+.srow .rowlabel { text-align: left; border-top: 0; padding-top: 10px; }
+.srow .cell { border-top: 0; }
+.addtimes { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 4px; color: var(--muted); font-size: .85rem; padding: 2px 0; }
+.addtimes span { margin-right: 2px; }
+.addtimes .btn { border-color: transparent; background: transparent; color: var(--muted); font-weight: 400; padding: 2px 6px; }
+.addtimes .btn::before { content: '+ '; }
+.addtimes .btn:hover { color: var(--ink); border-color: var(--rule); }
+
 @media (max-width: 760px) {
+  .shell.withpanel { margin-right: 0; padding-bottom: 62vh; }
+  .panel { top: auto; left: 0; width: auto; height: 62vh; border-left: 0; border-top: 1px solid var(--rule); border-radius: 16px 16px 0 0; box-shadow: 0 -8px 24px rgba(0,0,0,.35); animation-name: slideup; }
+  .phead::before { content: ''; position: absolute; left: 50%; top: 5px; width: 40px; height: 4px; margin-left: -20px; border-radius: 2px; background: var(--rule); }
+  .phead { position: relative; padding-top: 14px; }
   .ovgrid { grid-template-columns: 96px repeat(var(--days), 118px); }
   .lanehead { font-size: .9rem; }
   #app { padding: 8px 10px 80px; }
