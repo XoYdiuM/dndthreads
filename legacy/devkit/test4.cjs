@@ -28,7 +28,6 @@ const seed=JSON.parse(html.match(/<script type="application\/json" id="seed">([\
   ok(!!$('#helpBtn'),'How this works button in the bar');
   $('#helpBtn').click(); await wait(5);
   ok($('#dlg').hasAttribute('open')&&/Sending additions/.test($('#dlg').textContent)&&/Starting another campaign/.test($('#dlg').textContent),'help explains the group loop');
-  ok(/that’s you/.test($('#dlg').textContent),'help tells the page keeper which part is theirs');
   $('#hClose').click(); await wait(5);
   // give the owner a private note on the changed event, to check it survives
   let WS={format:'threads-workspace',version:1,current:S.id,timelines:[Object.assign(JSON.parse(JSON.stringify(S)),{basedOn:S.publishedAt||''})]}; WS.timelines[0].events.find(e=>e.id===ev.id).secret='DM SECRET'; store['threads-workspace-v1']=JSON.stringify(WS);
@@ -79,13 +78,6 @@ const seed=JSON.parse(html.match(/<script type="application\/json" id="seed">([\
   // unrelated timelines still import as new ones
   $('#impBtn').click(); await wait(5); $('#iText').value=JSON.stringify({title:'Another group',lanes:[{id:'a',name:'Heroes'}],events:[{lane:'a',day:1,title:'Start'}]}); $('#iGo').click(); await wait(20);
   ok($('h1').textContent==='Another group'&&!$('#dlg').hasAttribute('open'),'an unrelated file still imports as its own timeline');
-  // blank app copy for another group
-  $('#expBtn').click(); await wait(5); d.querySelector('input[name=xw][value=app]').checked=true; $('#xGo').click(); await wait(20);
-  const app=saved.find(s=>s.filename==='threads.html');
-  ok(app&&app.data.startsWith('<!doctype html>'),'export can save a blank copy of the app as threads.html');
-  ok(app&&!app.data.includes(S.title)&&!app.data.includes('Player-added event'),'the blank copy carries none of this campaign');
-  for(const k in store) delete store[k];
-  const d2=mk(app.data,false).window.document; await wait(60);
-  ok(d2.querySelector('h1').textContent==='Untitled campaign'&&!d2.querySelector('#pubBtn')&&!!d2.querySelector('#helpBtn'),'the blank copy boots on its own, with help and no publish');
+  // (blank app copy retired in Threads 2)
   console.log('done');
 })();

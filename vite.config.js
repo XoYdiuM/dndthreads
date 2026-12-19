@@ -1,9 +1,10 @@
 import { defineConfig } from 'vite';
 
-// For now the build still produces one self-contained page with the same three parts
-// as Threads 1.x (<style id="css">, the seed, <script id="appjs">). The 1.x tests,
-// publishing and the blank app copy depend on that. Drop this plugin once those
-// features are deliberately retired.
+// The build produces one self-contained page: the code inlined as a classic
+// (non-module) script and the styles inlined, in <style id="css"> and
+// <script id="appjs">. Publishing and the blank app copy needed that and are retired;
+// it stays because the page tests run in jsdom, which can't load module scripts.
+// Revisit once the 1.x dev kit suites are ported.
 function inlineSingleFile() {
   return {
     name: 'threads-inline-single-file',

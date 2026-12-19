@@ -1,6 +1,6 @@
 // Dev kit suite 1 (test.cjs), rewritten against fixture() so it needs no campaign seed.
 // One scenario in order: view, follow, edit, lanes, days, add an event, connections,
-// undo, save, export, publish, republished page, import, escaping.
+// undo, save, export, import, escaping. (Publishing was retired in Threads 2.)
 import { describe, it, expect, beforeAll } from 'vitest';
 import { boot, fixture, tick } from './helpers.js';
 
@@ -19,10 +19,10 @@ describe('basics (dev kit suite 1)', () => {
     ({ $, $$, w, click } = p);
   });
 
-  it('loads the seed timeline, with publish for the owner', () => {
+  it('loads the seed timeline, with no publish button', () => {
     expect($('h1').textContent).toBe('Fixture');
     expect($$('#tl .node')).toHaveLength(7);
-    expect($('#pubBtn')).toBeTruthy();
+    expect($('#pubBtn')).toBeNull();
   });
 
   it('clicking a node shows its day', async () => {
@@ -111,27 +111,19 @@ describe('basics (dev kit suite 1)', () => {
     expect(p.host.saved.some((s) => s.filename === 'fixture.json')).toBe(true);
   });
 
-  it('publish sends a full document without private notes', async () => {
-    click($('#pubBtn')); await tick(10); click($('#pGo')); await tick(20);
-    const doc = p.host.published;
-    expect(doc && doc.startsWith('<!doctype html>')).toBe(true);
-    expect(doc).not.toMatch(/actually a ship/);
-    expect(doc).not.toMatch(/hidden truth/);
-    expect(doc).toMatch(/A light in the north/);
-  });
-
-  it('the published page boots and carries the data', async () => {
-    const q = await boot({ html: p.host.published, store });
+  it('the example seed loads only when nothing is saved', async () => {
+    const q = await boot({ seed: fixture({ id: 'tl-other', title: 'Another example' }), store });
     expect(q.$('h1').textContent).toBe('Fixture');
-    expect(q.d.getElementById('seed').textContent).toMatch(/A light in the north/);
+    expect(q.saved().timelines.map((t) => t.id)).toEqual(['tl-fx']);
+    expect(q.$('#notices')).toBeNull();
   });
 
-  describe('a fresh visitor to the published page', () => {
+  describe('a fresh visitor with no downloads support', () => {
     let q;
-    beforeAll(async () => { q = await boot({ html: p.host.published }); });
+    beforeAll(async () => { q = await boot({ seed: fixture() }); });
 
-    it('sees the published lanes', () => {
-      expect(q.$$('#laneLabels span')).toHaveLength(4);
+    it('sees the seed’s lanes', () => {
+      expect(q.$$('#laneLabels span')).toHaveLength(3);
     });
 
     it('can paste a file to import it, and events on missing lanes are dropped', async () => {

@@ -25,8 +25,7 @@ function mk(opts){ const store={'threads-welcomed':'1'}, saves=[];
   ok(parsed&&parsed.format==='threads-timeline'&&Array.isArray(parsed.lanes),'the file holds the timeline');
   ok(s&&/application\/json/.test(s.blob.type),'saved as JSON');
   ok(!$('#dlg').hasAttribute('open')&&/Downloaded .*\.json/.test($('#status').textContent)&&!$('#xTxt'),'no wall of text: the dialog closes and says where it went');
-  $('#expBtn').click(); await wait(5); d.querySelector('input[name=xw][value=app]').checked=true; $('#xGo').click(); await wait(10);
-  ok(saves[1]&&saves[1].name==='threads.html'&&/text\/html/.test(saves[1].blob.type),'the blank copy of the app saves as an .html file');
+  // (blank app copy retired in Threads 2)
   // a browser that can't do this still gets the text
   ({dom,saves}=mk({blob:false})); d=dom.window.document; await wait(60);
   d.querySelector('#expBtn').click(); await wait(5); d.querySelector('#xGo').click(); await wait(10);

@@ -8,7 +8,9 @@ import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
-const SUITES = ['test2', 'test4', 'test5', 'test6', 'test7', 'test8', 'test9', 'test10'];
+// Suite 2 tested publishing to claude.ai and update notices, retired in Threads 2;
+// suites 4 and 10 had their blank-app-copy steps removed for the same reason.
+const SUITES = ['test4', 'test5', 'test6', 'test7', 'test8', 'test9', 'test10'];
 
 function run(suite) {
   return new Promise((resolve) => {
